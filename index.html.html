@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Dela Cruz | Data Entry Analyst | Web Scraping Expert</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f5f7fa;
+            color: #1a2a3a;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #0b2b26 0%, #1a4a3a 100%);
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        .hero .badge {
+            background: #ffd966;
+            color: #1a4a3a;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ffd966;
+        }
+        /* Job Alert */
+        .job-alert {
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+            padding: 25px 0;
+            border-bottom: 4px solid #ff6b35;
+        }
+        .job-box {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+        .job-tag {
+            background: #ff6b35;
+            color: white;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .job-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .job-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 10px 0;
+        }
+        .job-detail {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+        }
+        .apply-btn {
+            background: #2d6a4f;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .apply-btn:hover {
+            background: #1b4d3e;
+        }
+        /* Sections */
+        section {
+            padding: 50px 0;
+        }
+        .section-title {
+            font-size: 28px;
+            margin-bottom: 30px;
+            border-left: 4px solid #2d6a4f;
+            padding-left: 15px;
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .skill-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .skill-card h3 {
+            margin: 15px 0 10px;
+        }
+        .skill-icon {
+            font-size: 40px;
+        }
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        .skill-tag {
+            background: #eef2f5;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        .exp-item {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2d6a4f;
+        }
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .exp-title {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .exp-date {
+            color: #6c7a8a;
+        }
+        .exp-company {
+            color: #2d6a4f;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .match-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .match-item {
+            margin: 15px 0;
+            padding: 10px;
+            background: #e8f5e9;
+            border-radius: 12px;
+        }
+        .contact-box {
+            background: #1a2a3a;
+            color: white;
+            text-align: center;
+            padding: 50px;
+            border-radius: 30px;
+            margin: 40px 0;
+        }
+        .email {
+            background: rgba(255,255,255,0.1);
+            padding: 15px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 16px;
+        }
+        footer {
+            background: #0f1a1f;
+            color: #8a9aaa;
+            text-align: center;
+            padding: 30px;
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .stats { flex-direction: column; gap: 15px; }
+            .job-box { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="container">
+        <div class="badge">✅ Available for Immediate Start</div>
+        <h1>John M. Dela Cruz</h1>
+        <p>Senior Data Entry Analyst | Web Scraping Expert | Automation Specialist<br>4+ Years Experience</p>
+        <div class="stats">
+            <div class="stat"><div class="stat-number">4+</div><div>Years Exp</div></div>
+            <div class="stat"><div class="stat-number">500K+</div><div>Records Processed</div></div>
+            <div class="stat"><div class="stat-number">98%</div><div>Accuracy Rate</div></div>
+        </div>
+    </div>
+</div>
+
+<div class="job-alert">
+    <div class="container job-box">
+        <div>
+            <div class="job-tag">🔥 NOW HIRING!</div>
+            <div class="job-title">Data Entry Analyst – Remote (Night Shift)</div>
+            <div class="job-details">
+                <span class="job-detail">🏢 UCBEnvironmental (UCBZeroWaste)</span>
+                <span class="job-detail">🏠 Work Remotely: YES</span>
+                <span class="job-detail">🌙 US Business Hours (Night Shift)</span>
+                <span class="job-detail">💰 $5/hr (₱50k/mo) – Negotiable</span>
+            </div>
+        </div>
+        <a href="mailto:Recruiting@UCBEnvironmental.com?subject=John%20Dela%20Cruz%20%E2%80%93%20Data%20Entry%20Analyst&body=Dear%20UCBEnvironmental%20Team%2C%0D%0A%0D%0AI%20am%20applying%20for%20the%20Data%20Entry%20Analyst%20position.%20I%20have%204%2B%20years%20of%20experience%20in%20data%20entry%2C%20web%20scraping%2C%20and%20automation.%0D%0A%0D%0AI%20can%20start%20immediately%20and%20am%20available%20for%20night%20shift.%0D%0A%0D%0AResume%20attached.%0D%0A%0D%0ABest%20regards%2C%0D%0AJohn%20Dela%20Cruz" class="apply-btn">📧 Apply Now →</a>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Skills -->
+    <section>
+        <h2 class="section-title">Core Competencies</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-icon">📊</div>
+                <h3>Data Entry & Auditing</h3>
+                <p>High-volume invoice processing, validation, discrepancy resolution</p>
+                <div class="skill-tags"><span class="skill-tag">Excel</span><span class="skill-tag">Google Sheets</span><span class="skill-tag">W.A.T.E.R.</span></div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🕷️</div>
+                <h3>Web Scraping Expert</h3>
+                <p>Extracting data from websites, portals, PDFs using Python</p>
+                <div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">BeautifulSoup</span><span class="skill-tag">Selenium</span></div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🤖</div>
+                <h3>Automation</h3>
+                <p>Scripts for repetitive tasks, email parsing, report generation</p>
+                <div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">Power Query</span><span class="skill-tag">VBA</span></div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">📈</div>
+                <h3>Data Integrity & Reporting</h3>
+                <p>Flagging anomalies, cross-checking, clean data outputs</p>
+                <div class="skill-tags"><span class="skill-tag">Power BI</span><span class="skill-tag">SQL</span><span class="skill-tag">Tableau</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section>
+        <h2 class="section-title">Work Experience</h2>
+        <div class="exp-item">
+            <div class="exp-header"><span class="exp-title">Senior Data Entry & Automation Analyst</span><span class="exp-date">2022 – Present</span></div>
+            <div class="exp-company">Remote – US & EU Clients</div>
+            <ul style="margin-left: 20px;">
+                <li>Processed 200,000+ vendor invoices with 99.2% accuracy</li>
+                <li>Built Python web scrapers reducing manual collection time by 85%</li>
+                <li>Automated weekly reporting saving 15+ hours monthly</li>
+            </ul>
+        </div>
+        <div class="exp-item">
+            <div class="exp-header"><span class="exp-title">Data Processing Specialist</span><span class="exp-date">2020 – 2022</span></div>
+            <div class="exp-company">EcoMetrics Solutions – Manila</div>
+            <ul style="margin-left: 20px;">
+                <li>Managed 5,000+ rows weekly for environmental reports</li>
+                <li>Introduced automated scraping reducing manual entry by 60%</li>
+                <li>Maintained secure OneDrive filing systems</li>
+            </ul>
+        </div>
+        <div class="exp-item">
+            <div class="exp-header"><span class="exp-title">Junior Data Entry Analyst</span><span class="exp-date">2019 – 2020</span></div>
+            <div class="exp-company">Global Source Data – Quezon City</div>
+            <ul style="margin-left: 20px;">
+                <li>100% on-time delivery for customer/vendor data entry</li>
+                <li>Employee of the Quarter for error-free performance</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Why I'm a Perfect Fit -->
+    <section>
+        <h2 class="section-title">Why I'm Perfect for UCBEnvironmental</h2>
+        <div class="match-box">
+            <div class="match-item">✅ <strong>4+ years data entry + invoice processing</strong> – Audited thousands of invoices with 99%+ accuracy</div>
+            <div class="match-item">✅ <strong>Web Scraping & Automation Expert</strong> – Extract data from emails/portals/PDFs automatically</div>
+            <div class="match-item">✅ <strong>W.A.T.E.R. System Ready</strong> – Fast learner, audit/validate against source documents</div>
+            <div class="match-item">✅ <strong>Discrepancy Resolution</strong> – Flag anomalies, coordinate with teams to fix gaps</div>
+            <div class="match-item">✅ <strong>Available for Night Shift</strong> – Full-time, US business hours, backup internet ready</div>
+        </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section>
+        <h2 class="section-title">Tech Stack</h2>
+        <div class="skills-grid" style="grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));">
+            <div class="skill-card" style="text-align:center;">📊 Excel / Sheets</div>
+            <div class="skill-card" style="text-align:center;">🐍 Python</div>
+            <div class="skill-card" style="text-align:center;">☁️ OneDrive</div>
+            <div class="skill-card" style="text-align:center;">🗄️ SQL / Power BI</div>
+            <div class="skill-card" style="text-align:center;">🤖 Automation</div>
+            <div class="skill-card" style="text-align:center;">📧 Email Parsing</div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <div class="contact-box">
+        <h2>Ready to Join UCBEnvironmental?</h2>
+        <p style="margin: 15px 0;">I can start immediately. Data entry precision + web scraping + automation.</p>
+        <div class="email">📧 Recruiting@UCBEnvironmental.com</div>
+        <p><strong>Subject:</strong> John Dela Cruz – Data Entry Analyst</p>
+        <a href="mailto:Recruiting@UCBEnvironmental.com?subject=John%20Dela%20Cruz%20%E2%80%93%20Data%20Entry%20Analyst&body=Dear%20UCBEnvironmental%20Team%2C%0D%0A%0D%0AI'm%20applying%20for%20the%20Data%20Entry%20Analyst%20role.%204%2B%20years%20experience%20in%20data%20entry%2C%20web%20scraping%2C%20automation.%0D%0A%0D%0AAvailable%20for%20night%20shift%20immediately.%0D%0A%0D%0AResume%20attached.%0D%0A%0D%0AJohn%20Dela%20Cruz" class="apply-btn" style="background:#ffd966; color:#1a3a2a; margin-top:15px;">📧 Send Application →</a>
+    </div>
+</div>
+
+<footer>
+    <p>John M. Dela Cruz – Data Entry Analyst | Web Scraping & Automation Expert | 4+ Years Experience</p>
+    <p style="margin-top: 10px;">🌍 Ready for remote full-time work (US night shift) | Available immediately</p>
+</footer>
+
+</body>
+</html>
